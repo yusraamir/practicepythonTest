@@ -1,20 +1,28 @@
-# operations.py
+from calculator.operations import add, subtract, multiply, divide
 
-# Add two numbers
-def add (a, b):
-    return a + b
+def test_add():
+    assert add(2, 3) == 5
+    assert add(-1, 1) == 0
+    assert add(-1, -1) == -2
 
-# Subtract two numbers
-def subtract (a, b):
-    return a - b
+def test_subtract():
+    assert subtract(5, 3) == 2
+    assert subtract(0, 1) == -1
+    assert subtract(-1, -1) == 0
 
-# Multiply two numbers
-def multiply (a, b):
-    return a * b
+def test_multiply():
+    assert multiply(2, 3) == 6
+    assert multiply(-1, 1) == -1
+    assert multiply(-1, -1) == 1
 
-# Divide two numbers
-def divide (a, b):
-    if b == 0:
-        # Handle division by zero
-        raise ValueError("Cannot divide by zero")
-    return a / b
+def test_divide():
+    assert divide(6, 3) == 2
+    assert divide(-6, 3) == -2
+    assert divide(-6, -3) == 2
+
+    try:
+        divide(1, 0)
+    except ValueError as e:
+        assert str(e) == "Cannot divide by zero"
+    else:
+        assert False, "Expected ValueError for division by zero"
